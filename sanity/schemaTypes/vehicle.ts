@@ -1,4 +1,5 @@
 import { defineType, defineField } from "sanity";
+import { uniqueVehicleSlug } from "../lib/uniqueSlug";
 import { VinDecoderInput } from "../components/VinDecoderInput";
 
 const EXTERIOR_COLORS = [
@@ -183,11 +184,15 @@ export const vehicleType = defineType({
       options: {
         source:    (doc) => [doc.year, doc.make, doc.model].filter(Boolean).join(" "),
         maxLength: 96,
-        slugify:   (input) =>
-          input.toLowerCase().trim()
-            .replace(/[^a-z0-9]+/g, "-")
-            .replace(/^-+|-+$/g, "")
-            .slice(0, 96),
+        // "Generate" builds 2019-subaru-forester and, when another car already
+        // has that address, 2019-subaru-forester-2, -3, … instead of failing
+        // the "slug is already in use" check on the second identical car.
+        slugify:   (input, _type, { getClient, parent }) =>
+          uniqueVehicleSlug(
+            input,
+            (parent as { _id?: string } | undefined)?._id,
+            (query, params) => getClient({ apiVersion: "2024-01-01" }).fetch(query, params),
+          ),
       },
       validation: (R) => R.required().error("Click Generate to create the web address"),
       group:      "listing",
