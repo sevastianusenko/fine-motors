@@ -3,8 +3,9 @@ import { NavBar } from "@/app/components/NavBar";
 import { Footer } from "@/app/components/Footer";
 
 export const metadata = {
-  title: "Terms of Use — Fine Motors LLC",
+  title: "Terms of Use",
   description: "Terms of Use for Fine Motors LLC, Newmanstown PA.",
+  alternates: { canonical: "/terms" },
 };
 
 export default function TermsPage() {
@@ -30,7 +31,7 @@ export default function TermsPage() {
           <section>
             <h2 className="text-lg font-bold text-gray-900 mb-3">1. Acceptance of Terms</h2>
             <p>
-              By accessing or using the Fine Motors LLC website ("Site"), you agree to be bound
+              By accessing or using the Fine Motors LLC website (&ldquo;Site&rdquo;), you agree to be bound
               by these Terms of Use. If you do not agree, please do not use this Site.
             </p>
           </section>
@@ -60,7 +61,7 @@ export default function TermsPage() {
           <section>
             <h2 className="text-lg font-bold text-gray-900 mb-3">4. No Warranty</h2>
             <p>
-              This Site and its content are provided "as is" without any warranty of any kind,
+              This Site and its content are provided &ldquo;as is&rdquo; without any warranty of any kind,
               express or implied. Fine Motors LLC does not warrant that the Site will be
               uninterrupted, error-free, or free of viruses or other harmful components.
             </p>

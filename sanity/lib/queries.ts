@@ -45,3 +45,16 @@ export const MORE_VEHICLES_QUERY = groq`
     "img": mainImage.asset->url,
   }
 `;
+
+// Distinct makes currently for sale (home-page search dropdown)
+export const MAKES_QUERY = groq`
+  array::unique(*[_type == "vehicle" && status == "available" && defined(make)].make)
+`;
+
+// Every listing and its URL segment (readable slug, or the document id for older
+// cars that never got one): prerendered at build and listed in the sitemap
+export const SITEMAP_VEHICLES_QUERY = groq`
+  *[_type == "vehicle" && (status == "available" || status == "pending" || status == "sold")] {
+    "key": coalesce(slug.current, _id), status, _updatedAt
+  }
+`;

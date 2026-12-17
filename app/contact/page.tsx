@@ -15,7 +15,6 @@ import { Footer } from "@/app/components/Footer";
 const PHONE     = "(717) 644-5444";
 const PHONE_TEL = "+17176445444";
 const EMAIL     = "Finemotorsautosales@gmail.com";
-const ADDRESS   = "3910 Stiegel Pike, Newmanstown, PA 17073";
 const MAPS_URL  = "https://www.google.com/maps/place/Fine+Motors+LLC/@40.2764215,-76.2955624,16z/data=!4m6!3m5!1s0x89c61b4e74139de9:0x446115ce8efa98c7!8m2!3d40.2764215!4d-76.2955624!16s%2Fg%2F11vbr72fvn";
 const MAPS_EMBED =
   "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2416!2d-76.2955624!3d40.2764215!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x89c61b4e74139de9%3A0x446115ce8efa98c7!2sFine+Motors+LLC!5e0!3m2!1sen!2sus!4v1716484800000!5m2!1sen!2sus";

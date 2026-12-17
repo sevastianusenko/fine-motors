@@ -3,8 +3,9 @@ import { NavBar } from "@/app/components/NavBar";
 import { Footer } from "@/app/components/Footer";
 
 export const metadata = {
-  title: "Privacy Policy — Fine Motors LLC",
+  title: "Privacy Policy",
   description: "Privacy Policy for Fine Motors LLC, Newmanstown PA.",
+  alternates: { canonical: "/privacy" },
 };
 
 export default function PrivacyPage() {
@@ -30,7 +31,7 @@ export default function PrivacyPage() {
           <section>
             <h2 className="text-lg font-bold text-gray-900 mb-3">1. Who We Are</h2>
             <p>
-              Fine Motors LLC ("we," "us," or "our") is an independent used car dealership
+              Fine Motors LLC (&ldquo;we,&rdquo; &ldquo;us,&rdquo; or &ldquo;our&rdquo;) is an independent used car dealership
               located at 3910 Stiegel Pike, Newmanstown, PA 17073. This Privacy Policy explains
               how we collect, use, and protect information you provide when visiting our website
               or contacting us.

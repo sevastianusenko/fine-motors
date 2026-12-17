@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Inter, Barlow_Condensed } from "next/font/google";
 import Script from "next/script";
 import "./globals.css";
+import { SITE_URL } from "./site";
 import { PromoPopup } from "./components/PromoPopup";
 
 const inter = Inter({
@@ -39,11 +40,11 @@ export const metadata: Metadata = {
     "honest used car dealer",
     "family owned car dealer Pennsylvania",
   ],
-  metadataBase: new URL("https://finemotorsllc.com"),
+  metadataBase: new URL(SITE_URL),
   openGraph: {
     type: "website",
     locale: "en_US",
-    url: "https://finemotorsllc.com",
+    url: SITE_URL,
     siteName: "Fine Motors LLC",
     title: "Fine Motors LLC | Used Cars in Lebanon County, PA",
     description:
@@ -55,8 +56,8 @@ const LOCAL_BUSINESS_SCHEMA = {
   "@context": "https://schema.org",
   "@type": "AutoDealer",
   "name": "Fine Motors LLC",
-  "image": "https://finemotorsllc.com/logo.png",
-  "url": "https://finemotorsllc.com",
+  "image": `${SITE_URL}/logo.png`,
+  "url": SITE_URL,
   "telephone": "+17176445444",
   "email": "Finemotorsautosales@gmail.com",
   "description": "Family-owned used car dealership in Newmanstown, PA. Honest pricing, no hidden fees, 5-star rated on Google. Serving Lebanon County for 15+ years.",

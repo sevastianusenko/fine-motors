@@ -6,6 +6,16 @@
       "runtimeExecutable": "npm",
       "runtimeArgs": ["run", "dev"],
       "port": 3000
+    },
+    {
+      "name": "dev-prod-data",
+      "runtimeExecutable": "powershell",
+      "runtimeArgs": [
+        "-NoProfile",
+        "-Command",
+        "$env:NEXT_PUBLIC_SANITY_PROJECT_ID='ig0eas18'; $env:NEXT_PUBLIC_SANITY_DATASET='production'; npm.cmd run dev"
+      ],
+      "port": 3000
     }
   ]
 }

@@ -92,7 +92,6 @@ export function VehicleDetail({ vehicle, more = [] }: { vehicle: any; more?: any
           initial={{ opacity: 0, scale: 1.03 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-          // eslint-disable-next-line @next/next/no-img-element
           src={photos[activeIdx] ? `${photos[activeIdx]}?w=1600&q=85` : ""}
           alt={`${vehicle.year} ${vehicle.make} ${vehicle.model}`}
           className="absolute inset-0 w-full h-full object-cover"
@@ -425,10 +424,10 @@ export function VehicleDetail({ vehicle, more = [] }: { vehicle: any; more?: any
                         <Phone className="w-4.5 h-4.5" />
                         Call {PHONE}
                       </a>
-                      <a href="/inventory"
+                      <Link href="/inventory"
                         className="flex items-center justify-center gap-2 w-full py-3.5 rounded-xl border-2 border-gray-200 text-gray-700 font-bold hover:border-orange-300 hover:text-orange-600 transition-all">
                         View Available Cars
-                      </a>
+                      </Link>
                     </div>
                   </>
                 ) : (

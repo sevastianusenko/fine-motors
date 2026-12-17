@@ -96,13 +96,18 @@ function FadeUp({ children, className = "", delay = 0 }: { children: React.React
 
 // ── COMPONENT ─────────────────────────────────────────────────────────────
 
-export function HomeClient({ featuredVehicles, heroTiles }: { featuredVehicles: FeaturedVehicle[]; heroTiles: HeroTile[] }) {
+export function HomeClient({ featuredVehicles, heroTiles, makes: allMakes = [] }: {
+  featuredVehicles: FeaturedVehicle[];
+  heroTiles: HeroTile[];
+  makes?: string[];
+}) {
   const [searchMake, setSearchMake]   = useState("");
   const [searchPrice, setSearchPrice] = useState("");
 
+  // Every make on the lot, not just the four featured cars
   const makes = useMemo(
-    () => [...new Set(featuredVehicles.map(v => v.make))].sort(),
-    [featuredVehicles]
+    () => [...new Set(allMakes.length > 0 ? allMakes : featuredVehicles.map(v => v.make))].sort(),
+    [allMakes, featuredVehicles]
   );
 
   const inventoryHref = useMemo(() => {
@@ -411,6 +416,11 @@ export function HomeClient({ featuredVehicles, heroTiles }: { featuredVehicles: 
             </div>
           </FadeUp>
 
+          {featuredVehicles.length === 0 && (
+            <FadeUp className="text-center py-10 text-gray-500 text-sm">
+              New arrivals are being added. <Link href="/inventory" className="font-semibold text-orange-500 hover:text-orange-600">Browse the full inventory</Link> or call {BUSINESS.phone}.
+            </FadeUp>
+          )}
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
             {featuredVehicles.map((car, i) => (
               <motion.article key={car._id}

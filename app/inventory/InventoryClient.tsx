@@ -33,7 +33,6 @@ export type Vehicle = {
 
 // ── CONSTANTS ─────────────────────────────────────────────────────────────
 
-const PHONE     = "(717) 644-5444";
 const PHONE_TEL = "+17176445444";
 const PER_PAGE  = 50;
 
@@ -247,7 +246,9 @@ export function InventoryClient({ vehicles }: { vehicles: Vehicle[] }) {
 
   function loadMore() { setVisible(v => v + PER_PAGE); }
 
-  const Sidebar = () => (
+  // A plain element, not a component defined inside render: a per-render component
+  // would remount on every filter click and reset the open/closed state of each group.
+  const sidebar = (
     <div>
       <div className="flex items-center justify-between mb-4">
         <span className="font-bold text-gray-900 text-sm">Filters</span>
@@ -343,12 +344,21 @@ export function InventoryClient({ vehicles }: { vehicles: Vehicle[] }) {
 
           {/* Sidebar desktop */}
           <aside className="hidden lg:block w-60 shrink-0 bg-white rounded-2xl border border-gray-100 p-5 sticky top-24">
-            <Sidebar />
+            {sidebar}
           </aside>
 
           {/* Grid */}
           <div className="flex-1 min-w-0">
-            {paginated.length === 0 ? (
+            {vehicles.length === 0 ? (
+              <div className="flex flex-col items-center justify-center py-24 text-center">
+                <Car className="w-12 h-12 text-gray-200 mb-4" />
+                <h3 className="font-bold text-gray-900 text-lg mb-2">Our inventory is being updated</h3>
+                <p className="text-gray-500 text-sm mb-6">New arrivals are on the way. Call us or stop by the lot to see what just came in.</p>
+                <a href={`tel:${PHONE_TEL}`} className="px-6 py-2.5 rounded-xl bg-orange-500 text-white text-sm font-semibold hover:bg-orange-600 transition-colors">
+                  Call (717) 644-5444
+                </a>
+              </div>
+            ) : paginated.length === 0 ? (
               <div className="flex flex-col items-center justify-center py-24 text-center">
                 <Car className="w-12 h-12 text-gray-200 mb-4" />
                 <h3 className="font-bold text-gray-900 text-lg mb-2">No vehicles match your filters</h3>
@@ -547,7 +557,7 @@ export function InventoryClient({ vehicles }: { vehicles: Vehicle[] }) {
                   <X className="w-5 h-5" />
                 </button>
               </div>
-              <div className="p-5"><Sidebar /></div>
+              <div className="p-5">{sidebar}</div>
               <div className="sticky bottom-0 bg-white border-t border-gray-100 p-4">
                 <button onClick={() => setMO(false)}
                   className="w-full py-3 rounded-xl bg-orange-500 text-white font-semibold text-sm hover:bg-orange-600 transition-colors">
