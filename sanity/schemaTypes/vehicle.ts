@@ -194,7 +194,9 @@ export const vehicleType = defineType({
             (query, params) => getClient({ apiVersion: "2024-01-01" }).fetch(query, params),
           ),
       },
-      validation: (R) => R.required().error("Click Generate to create the web address"),
+      // A warning, not an error: older cars have no address yet, and marking one
+      // sold must never be blocked by it. The site falls back to /inventory/<id>.
+      validation: (R) => R.required().warning("No web address yet — click Generate so Google gets a readable link like /inventory/2019-subaru-forester"),
       group:      "listing",
     }),
 
