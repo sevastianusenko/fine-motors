@@ -1,6 +1,7 @@
 import { defineType, defineField } from "sanity";
 import { uniqueVehicleSlug } from "../lib/uniqueSlug";
 import { VinDecoderInput } from "../components/VinDecoderInput";
+import { GalleryUploadInput } from "../components/GalleryUploadInput";
 
 const EXTERIOR_COLORS = [
   { title: "Black",            value: "Black"            },
@@ -480,9 +481,10 @@ export const vehicleType = defineType({
       name:        "gallery",
       title:       "Additional Photos",
       type:        "array",
-      description: "Drag & drop multiple photos at once, or click Add to select several files.",
+      description: "Use \"Choose photos\" below the grid to pick a whole set at once (Ctrl-click or Shift-click several files), or drag & drop them onto the grid. \"Add item\" adds one empty slot at a time.",
       of:          [{ type: "image", options: { hotspot: true } }],
       options:     { layout: "grid" },
+      components:  { input: GalleryUploadInput },
       group:       "desc",
     }),
 
