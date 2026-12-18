@@ -481,7 +481,7 @@ export const vehicleType = defineType({
       name:        "gallery",
       title:       "Additional Photos",
       type:        "array",
-      description: "Use \"Choose photos\" below the grid to pick a whole set at once (Ctrl-click or Shift-click several files), or drag & drop them onto the grid. \"Add item\" adds one empty slot at a time.",
+      description: "Click \"Choose photos\" above the grid and select the whole set at once (Ctrl-click or Shift-click several files, or tap several on a phone), then OK. Dragging files onto the grid works too. \"Add item\" adds one empty slot at a time.",
       of:          [{ type: "image", options: { hotspot: true } }],
       options:     { layout: "grid" },
       components:  { input: GalleryUploadInput },
